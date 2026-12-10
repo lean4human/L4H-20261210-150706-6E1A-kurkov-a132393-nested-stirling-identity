@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(a,b)$ be the unsigned Stirling number of the first kind, counting permutations of $a$ elements with exactly $b$ cycles. Write $(x)_r=\\prod_{k=0}^{r-1}(x-k)$ for the falling factorial, with $(x)_0=1$. Mikhail Kurkov conjectured that for every integer $n\\ge 0$ and $m\\ge 1$ the following identity holds in $\\mathbb{Q}$.",
+      "id": "parameters-and-domain",
+      "lean_fragment": "/-- Kurkov's conjecture for all natural n and positive m, in the rationals. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ m →\n    (Nat.stirlingFirst (n + m + 1) (m + 1) : ℚ) = kurkovA132393SourceRHS n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\",
+      "id": "unsigned-stirling-and-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ m →\n    (Nat.stirlingFirst (n + m + 1) (m + 1) : ℚ) = kurkovA132393SourceRHS n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(a,b)$ be the unsigned Stirling number of the first kind, counting permutations of $a$ elements with exactly $b$ cycles. Write $(x)_r=\\prod_{k=0}^{r-1}(x-k)$ for the falling factorial, with $(x)_0=1$. Mikhail Kurkov conjectured that for every integer $n\\ge 0$ and $m\\ge 1$ the following identity holds in $\\mathbb{Q}$.",
+      "id": "falling-factorial",
+      "lean_fragment": "    ∏ t : Fin m,\n      ((n + t.val).descFactorial (j.val t).val : ℚ) /\n        (((n - (j.val t).val + (t.val + 1) : ℕ) : ℚ) ^ (m + 1) *\n          ((j.val t).val + m - (t.val + 1)).factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\",
+      "id": "prefactor",
+      "lean_fragment": "noncomputable def kurkovA132393SourceRHS (n m : ℕ) : ℚ :=\n  ((n + m).factorial : ℚ) *\n    (∏ i : Fin m, ((n + (i.val + 1) : ℕ) : ℚ) ^ (i.val + 1)) *\n    ∑ j : KurkovA132393Chain n m, kurkovA132393SourceTerm j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\cdot\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge 0}(-1)^{nm+j_1+\\cdots+j_m}\\\\",
+      "id": "weak-chain-and-sign",
+      "lean_fragment": "def kurkovA132393SourceTerm {n m : ℕ} (j : KurkovA132393Chain n m) : ℚ :=\n  (-1 : ℚ) ^ (n * m + ∑ i, (j.val i).val) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $n,m$ are natural numbers with $m\\ge1$. The sum ranges over all integer tuples $n\\ge j_1\\ge\\cdots\\ge j_m\\ge0$. All products over empty index sets equal $1$.",
+      "id": "chain-bounds-and-empty-product",
+      "lean_fragment": "/-- Weakly decreasing summation indices between zero and n. -/\ndef KurkovA132393Chain (n m : ℕ) := {j : Fin m → Fin (n + 1) // Antitone j}\n\nnoncomputable instance (n m : ℕ) : Fintype (KurkovA132393Chain n m) := by\n  classical\n  unfold KurkovA132393Chain\n  infer_instance\n\n/-- The original rational summand, with source positions t = i+1. -/\ndef kurkovA132393SourceTerm {n m : ℕ} (j : KurkovA132393Chain n m) : ℚ :=\n  (-1 : ℚ) ^ (n * m + ∑ i, (j.val i).val) *\n    (∏ q : Fin m, ∏ p ∈ Ioi q,\n      (((j.val q).val : ℚ) - (j.val p).val + p.val - q.val) ^ 2) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\",
+      "id": "strict-pair-product",
+      "lean_fragment": "    (∏ q : Fin m, ∏ p ∈ Ioi q,\n      (((j.val q).val : ℚ) - (j.val p).val + p.val - q.val) ^ 2) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\cdot\\prod_{t=1}^{m}\\frac{(n+t-1)_{j_t}}{(n-j_t+t)^{m+1}(j_t+m-t)!}.",
+      "id": "position-fraction",
+      "lean_fragment": "    ∏ t : Fin m,\n      ((n + t.val).descFactorial (j.val t).val : ℚ) /\n        (((n - (j.val t).val + (t.val + 1) : ℕ) : ℚ) ^ (m + 1) *\n          ((j.val t).val + m - (t.val + 1)).factorial)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0430899b9e245b1eb8023e26c7f8c54d702516a",
+  "reading": {
+    "en": {
+      "contribution": "The target retains the complete original chain sum for all natural n and positive m. The proof citation applies equality symmetry to the fixed theorem.",
+      "credit": "Mikhail Kurkov proposed the identity in OEIS A132393 on 24 May 2026. The fixed Trureturing declaration KurkovNestedStirlingIdentity.result supplies the complete formal proof.",
+      "motivation": "The conjecture expresses an unsigned Stirling number of the first kind as a finite rational sum with falling factorials and squared differences of shifted indices.",
+      "statement": "Let $T(a,b)$ be the unsigned Stirling number of the first kind, counting permutations of $a$ elements with exactly $b$ cycles. Write $(x)_r=\\prod_{k=0}^{r-1}(x-k)$ for the falling factorial, with $(x)_0=1$. Mikhail Kurkov conjectured that for every integer $n\\ge 0$ and $m\\ge 1$ the following identity holds in $\\mathbb{Q}$.\n\n$$\n\\begin{aligned}\nT(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\\n&\\cdot\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge 0}(-1)^{nm+j_1+\\cdots+j_m}\\\\\n&\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\cdot\\prod_{t=1}^{m}\\frac{(n+t-1)_{j_t}}{(n-j_t+t)^{m+1}(j_t+m-t)!}.\n\\end{aligned}\n$$",
+      "title": "Kurkov’s nested-sum conjecture for unsigned Stirling numbers of the first kind"
+    },
+    "zh": {
+      "contribution": "冻结目标保留对所有自然数 n、正整数 m 的原文指标链和式。引用证明对固定定理使用等式对称性。",
+      "credit": "Mikhail Kurkov 于 2026 年 5 月 24 日在 OEIS A132393 提出该恒等式。Trureturing 固定声明 KurkovNestedStirlingIdentity.result 给出完整形式化证明。",
+      "motivation": "该猜想用含下降阶乘及移位指标差平方的有限有理数和式表示无符号第一类斯特林数。",
+      "statement": "设 $T(a,b)$ 为无符号第一类斯特林数，即 $a$ 个元素中恰有 $b$ 个循环的排列数。记下降阶乘 $(x)_r=\\prod_{k=0}^{r-1}(x-k)$，并规定 $(x)_0=1$。Mikhail Kurkov 猜想，对任意整数 $n\\ge 0$ 和 $m\\ge 1$，下列等式在 $\\mathbb{Q}$ 中成立。\n\n$$\n\\begin{aligned}\nT(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\\n&\\cdot\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge 0}(-1)^{nm+j_1+\\cdots+j_m}\\\\\n&\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\cdot\\prod_{t=1}^{m}\\frac{(n+t-1)_{j_t}}{(n-j_t+t)^{m+1}(j_t+m-t)!}.\n\\end{aligned}\n$$",
+      "title": "Kurkov 关于无符号第一类斯特林数的嵌套求和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150706-6E1A-kurkov-a132393-nested-stirling-identity",
+  "review_scope": {
+    "boundary_cases": "n=0 时全零链唯一，m=1 时配对乘积为空而取一。所有允许的链上幂底均至少为一，阶乘下标均非负。",
+    "correspondence": {
+      "conclusion": "冻结目标完整保留 T(n+m+1,m+1) 与原文右侧有限有理数和式之间的等式。",
+      "correspondence": "一基位置 t 对应 t.val+1。Ioi 选择严格有序的位置对，分子、分母与符号指数在换标下逐项一致。",
+      "definitions": "Nat.stirlingFirst 表示无符号第一类斯特林数，有限反序函数枚举弱递减指标链，descFactorial 表示原文定义的下降阶乘。",
+      "hypotheses": "自然数 n 包含零，m 至少为一。范围 n≥j₁≥⋯≥jₘ≥0 来自各层求和上限。",
+      "reviewer": "site-review-csut5QSOv9-PFG_Y1lDepU-kmV0lsbFbc483TgWTpYA",
+      "scope": "A132393 的 FORMULA 第 382 行收录一项全称猜想。第 374–380 行两条递推另有证明指向。",
+      "source_statement": "OEIS A132393 的 FORMULA 第 382 行是 Mikhail Kurkov 于 2026 年 5 月 24 日署名的完整猜想。定义另见第 131、228 行。"
+    },
+    "dependencies": "冻结 Target.lean 只导入 Mathlib。单独引用的 Trureturing 固定证明使用相同定义，由等式对称性得到冻结目标。",
+    "domains": "参数及指标取自然数，成对的移位差与商取有理数。指标范围保证公式中的自然数减法无截断。",
+    "nonvacuity": "n=0、m=1 满足量词范围。任意允许的 n、m 都有全零弱递减链，使求和指标非空。",
+    "preparer": "site-publication-d0430899b9e245b1eb8023e26c7f8c54d702516a",
+    "reviewer": "site-review-csut5QSOv9-PFG_Y1lDepU-kmV0lsbFbc483TgWTpYA",
+    "source_sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5",
+    "target_digest": "ba225ae0be1ff0a2b3cd9d953acc8bfc0d6668feddb9bcfb20506d051c8cc65a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A132393, FORMULA, the paragraph beginning “Conjecture: T(n+m+1,m+1)” and signed by Mikhail Kurkov on 24 May 2026.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the full rational identity on 24 May 2026 in OEIS A132393. The TrureTuring team established a complete formal proof in the cited fixed declaration D5.S1.Recurrence.Algebraic.KurkovNestedStirlingIdentity.result (revision 5c944556f920f3b2806b458e82866ad0544e7b5b).",
+    "revision": "d0430899b9e245b1eb8023e26c7f8c54d702516a",
+    "sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5"
+  },
+  "source_digest": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5",
+  "sources": {
+    "README.md": {
+      "sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset BigOperators\n\n/-- Weakly decreasing summation indices between zero and n. -/\ndef KurkovA132393Chain (n m : ℕ) := {j : Fin m → Fin (n + 1) // Antitone j}\n\nnoncomputable instance (n m : ℕ) : Fintype (KurkovA132393Chain n m) := by\n  classical\n  unfold KurkovA132393Chain\n  infer_instance\n\n/-- The original rational summand, with source positions t = i+1. -/\ndef kurkovA132393SourceTerm {n m : ℕ} (j : KurkovA132393Chain n m) : ℚ :=\n  (-1 : ℚ) ^ (n * m + ∑ i, (j.val i).val) *\n    (∏ q : Fin m, ∏ p ∈ Ioi q,\n      (((j.val q).val : ℚ) - (j.val p).val + p.val - q.val) ^ 2) *\n    ∏ t : Fin m,\n      ((n + t.val).descFactorial (j.val t).val : ℚ) /\n        (((n - (j.val t).val + (t.val + 1) : ℕ) : ℚ) ^ (m + 1) *\n          ((j.val t).val + m - (t.val + 1)).factorial)\n\n/-- The literal Kurkov right-hand side (no determinant hypothesis). -/\nnoncomputable def kurkovA132393SourceRHS (n m : ℕ) : ℚ :=\n  ((n + m).factorial : ℚ) *\n    (∏ i : Fin m, ((n + (i.val + 1) : ℕ) : ℚ) ^ (i.val + 1)) *\n    ∑ j : KurkovA132393Chain n m, kurkovA132393SourceTerm j\n\n/-- Kurkov's conjecture for all natural n and positive m, in the rationals. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ m →\n    (Nat.stirlingFirst (n + m + 1) (m + 1) : ℚ) = kurkovA132393SourceRHS n m\n",
+    "state": "preparing",
+    "target_digest": "ba225ae0be1ff0a2b3cd9d953acc8bfc0d6668feddb9bcfb20506d051c8cc65a"
+  },
+  "target_id": "proposition"
+}
