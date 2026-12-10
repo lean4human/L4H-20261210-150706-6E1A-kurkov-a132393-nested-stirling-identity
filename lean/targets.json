@@ -24,6 +24,30 @@
           "value": "该恒等式用弱递减指标元组上的显式有限和表示无符号第一类斯特林数，其中包含下降阶乘及成对差值的平方。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0 时全零链唯一，m=1 时配对乘积为空而取一。所有允许的链上幂底均至少为一，阶乘下标均非负。",
+        "correspondence": {
+          "conclusion": "冻结目标完整保留 T(n+m+1,m+1) 与原文右侧有限有理数和式之间的等式。",
+          "correspondence": "一基位置 t 对应 t.val+1。Ioi 选择严格有序的位置对，分子、分母与符号指数在换标下逐项一致。",
+          "definitions": "Nat.stirlingFirst 表示无符号第一类斯特林数，有限反序函数枚举弱递减指标链，descFactorial 表示原文定义的下降阶乘。",
+          "hypotheses": "自然数 n 包含零，m 至少为一。范围 n≥j₁≥⋯≥jₘ≥0 来自各层求和上限。",
+          "reviewer": "site-review-csut5QSOv9-PFG_Y1lDepU-kmV0lsbFbc483TgWTpYA",
+          "scope": "A132393 的 FORMULA 第 382 行收录一项全称猜想。第 374–380 行两条递推另有证明指向。",
+          "source_statement": "OEIS A132393 的 FORMULA 第 382 行是 Mikhail Kurkov 于 2026 年 5 月 24 日署名的完整猜想。定义另见第 131、228 行。"
+        },
+        "dependencies": "冻结 Target.lean 只导入 Mathlib。单独引用的 Trureturing 固定证明使用相同定义，由等式对称性得到冻结目标。",
+        "domains": "参数及指标取自然数，成对的移位差与商取有理数。指标范围保证公式中的自然数减法无截断。",
+        "evidence": {
+          "audit_sha256": "fe625a1a4faa5956e7d8dc731d0a83039d286a22bde0a1e5f97a6c84aa8e759f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18b797185a5d68a14e60ed52e1bd055d73e15b39ce2d5a5bd43eb80014100062"
+        },
+        "nonvacuity": "n=0、m=1 满足量词范围。任意允许的 n、m 都有全零弱递减链，使求和指标非空。",
+        "preparer": "site-publication-d0430899b9e245b1eb8023e26c7f8c54d702516a",
+        "reviewer": "site-review-csut5QSOv9-PFG_Y1lDepU-kmV0lsbFbc483TgWTpYA",
+        "source_sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5",
+        "target_digest": "ba225ae0be1ff0a2b3cd9d953acc8bfc0d6668feddb9bcfb20506d051c8cc65a"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "d0430899b9e245b1eb8023e26c7f8c54d702516a",
         "sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba225ae0be1ff0a2b3cd9d953acc8bfc0d6668feddb9bcfb20506d051c8cc65a"
     }
   }
