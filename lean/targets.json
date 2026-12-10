@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150706-6E1A-kurkov-a132393-nested-stirling-identity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(a,b)$ be the unsigned Stirling number of the first kind, counting permutations of $a$ elements with exactly $b$ cycles. Write $(x)_r=\\prod_{k=0}^{r-1}(x-k)$ for the falling factorial, with $(x)_0=1$. Mikhail Kurkov conjectured that for every integer $n\\ge 0$ and $m\\ge 1$ the following identity holds in $\\mathbb{Q}$.\n\n$$\n\\begin{aligned}\nT(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\\n&\\cdot\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge 0}(-1)^{nm+j_1+\\cdots+j_m}\\\\\n&\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\cdot\\prod_{t=1}^{m}\\frac{(n+t-1)_{j_t}}{(n-j_t+t)^{m+1}(j_t+m-t)!}.\n\\end{aligned}\n$$",
+          "title": "Kurkov’s nested-sum conjecture for unsigned Stirling numbers of the first kind",
+          "value": "The identity expresses the unsigned Stirling numbers of the first kind by an explicit finite sum involving falling factorials and squared pairwise differences over weakly decreasing index tuples."
+        },
+        "zh": {
+          "statement": "设 $T(a,b)$ 为无符号第一类斯特林数，即 $a$ 个元素中恰有 $b$ 个循环的排列数。记下降阶乘 $(x)_r=\\prod_{k=0}^{r-1}(x-k)$，并规定 $(x)_0=1$。Mikhail Kurkov 猜想，对任意整数 $n\\ge 0$ 和 $m\\ge 1$，下列等式在 $\\mathbb{Q}$ 中成立。\n\n$$\n\\begin{aligned}\nT(n+m+1,m+1)\n={}&(n+m)!\\left(\\prod_{i=1}^{m}(n+i)^i\\right)\\\\\n&\\cdot\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge 0}(-1)^{nm+j_1+\\cdots+j_m}\\\\\n&\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\cdot\\prod_{t=1}^{m}\\frac{(n+t-1)_{j_t}}{(n-j_t+t)^{m+1}(j_t+m-t)!}.\n\\end{aligned}\n$$",
+          "title": "Kurkov 关于无符号第一类斯特林数的嵌套求和猜想",
+          "value": "该恒等式用弱递减指标元组上的显式有限和表示无符号第一类斯特林数，其中包含下降阶乘及成对差值的平方。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A132393, FORMULA, the paragraph beginning “Conjecture: T(n+m+1,m+1)” and signed by Mikhail Kurkov on 24 May 2026.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the full rational identity on 24 May 2026 in OEIS A132393. The TrureTuring team established a complete formal proof in the cited fixed declaration D5.S1.Recurrence.Algebraic.KurkovNestedStirlingIdentity.result (revision 5c944556f920f3b2806b458e82866ad0544e7b5b).",
+        "revision": "d0430899b9e245b1eb8023e26c7f8c54d702516a",
+        "sha256": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5"
+      },
+      "state": "preparing",
+      "target_digest": "ba225ae0be1ff0a2b3cd9d953acc8bfc0d6668feddb9bcfb20506d051c8cc65a"
+    }
+  }
 }
