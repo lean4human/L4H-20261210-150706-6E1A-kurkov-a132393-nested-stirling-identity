@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 和 m=1 都在量词范围内，恰为允许的最小参数组合。",
+      "clause": "parameters-and-domain",
+      "conclusion": "对每一对允许的 n、m，结论是斯特林数等于完整有理数求和式。",
+      "definitions": "有理数是等式两边的共同值域，斯特林数先按自然数计算再嵌入有理数。",
+      "dependencies": "冻结 Lean 只导入 Mathlib，目标使用标准自然数、有理数和有限和。",
+      "hypotheses": "原文的外层求和从零到 n，嵌套写法以 j₁ 开始，故取 n≥0 与 m≥1。",
+      "nonvacuity": "n=0、m=1 满足参数条件，且对任何允许的 n、m 都有全零指标链。",
+      "quantifiers": "任意整数 n≥0、m≥1 对应全称的两个自然数，保留 m 的正性条件。",
+      "scope_and_credit": "参数范围沿档案对原文嵌套求和记号的解释，覆盖 A132393 的完整猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时取主对角线，m=1 时取第 2 列，均在源公式范围内。",
+      "clause": "unsigned-stirling-and-equality",
+      "conclusion": "冻结目标左侧是 Nat.stirlingFirst (n+m+1) (m+1) 在有理数中的值。",
+      "definitions": "OEIS 第 131、228 行将 T 定为无符号第一类斯特林数并说明排列按循环数分类。",
+      "dependencies": "使用 Mathlib 的 Nat.stirlingFirst 和自然数到有理数的标准强制转换。",
+      "hypotheses": "由 n≥0 知 m+1≤n+m+1，两个下标都处在 OEIS 三角范围。",
+      "nonvacuity": "n=0、m=1 时 T(2,2) 在三角定义域内，且有全零指标元组。",
+      "quantifiers": "左侧对相同的全称参数 n、m 取第 n+m+1 行及第 m+1 列。",
+      "scope_and_credit": "A132393 的计数解释支持定义，猜想恒等式归 Mikhail Kurkov。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 j_t=0，下降阶乘取一，包含 n=0、t=1 时的零底数。",
+      "clause": "falling-factorial",
+      "conclusion": "分子正是 (n+t−1)_{j_t}，计算后强制转换为有理数。",
+      "definitions": "原文定义为从 k=0 到 r−1 的下降乘积，对应自然数 descFactorial。",
+      "dependencies": "Mathlib 提供 Nat.descFactorial，零阶采用有限空积等于一的约定。",
+      "hypotheses": "一基位置 t 对应 Lean 的 t.val+1，且 j_t≤n≤n+t−1，因子无负数截断。",
+      "nonvacuity": "任何允许的 n、m 都有全零元组，其零阶下降阶乘有定义。",
+      "quantifiers": "通用下降阶乘长度 r 在原公式的每个位置取为该位置的 j_t。",
+      "scope_and_credit": "下降阶乘由 Kurkov 同一段 OEIS 原文给出，冻结稿用 r 表示通用阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时只含 i=1 的乘积项，n=0 时对应的基数为 i。",
+      "clause": "prefactor",
+      "conclusion": "外因子为 (n+m)! 乘上所有 (n+i)^i，并乘整个有理数有限和。",
+      "definitions": "Lean 取 (n+m).factorial，再由 Fin m 的 i.val+1 对应原文 1 到 m。",
+      "dependencies": "使用自然数阶乘、有限位置乘积及有理数上的自然数指数幂。",
+      "hypotheses": "n、m 为自然数且 m≥1，所以 n+m 的阶乘与每个 n+i 均有定义。",
+      "nonvacuity": "对所有允许的参数，n+i≥1，阶乘及乘积中每项均为正。",
+      "quantifiers": "对每个全称 n、m 都乘外因子，内层位置 i 从 1 到 m，各出现一次。",
+      "scope_and_credit": "该因子逐项对应 OEIS 第 382 行等号右边的首两个因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时唯一指标链全零且指数为零，m=1 时只需 0≤j₁≤n。",
+      "clause": "weak-chain-and-sign",
+      "conclusion": "每项的符号是有理数 (−1) 的 nm 加上全部 j_t 的自然数次幂。",
+      "definitions": "Fin m 到 Fin (n+1) 的 Antitone 函数对应这些链，Fin 值从零到 n。",
+      "dependencies": "链子类型上的 Fintype 枚举有限和，符号指数由自然数有限和构成。",
+      "hypotheses": "链值允许相等且包含两端点，全局参数条件仍只有 n≥0、m≥1。",
+      "nonvacuity": "恒零 Antitone 函数总存在，所以有限求和的指标类型非空。",
+      "quantifiers": "对全部满足 n≥j₁≥⋯≥jₘ≥0 的 m 元组求和，每个元组恰出现一次。",
+      "scope_and_credit": "弱递减链上的单个求和精确对应 Kurkov 原文的逐层嵌套求和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时只有全零链，m=1 时指标对乘积为空且取一。",
+      "clause": "chain-bounds-and-empty-product",
+      "conclusion": "链按值枚举，有限空积为一，公式在端点仍有相同的解释。",
+      "definitions": "KurkovA132393Chain 将有限函数和弱反序条件组合，有限空积按一解释。",
+      "dependencies": "Lean 的 Antitone、Fintype 和 Finset.prod 对应顺序、枚举及空积约定。",
+      "hypotheses": "m≥1 排除零长度的源链，m=1 时源公式仍含一个位置。",
+      "nonvacuity": "任意允许的 n、m 下，常值零落在 Fin (n+1) 中并产生一条有效链。",
+      "quantifiers": "对给定的 n、m，链的每个位置都受零到 n 的闭区间限制。",
+      "scope_and_credit": "这些界与空积约定解释 OEIS 的求和下标与边界，属于同一猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时乘积为空且值为一，链值相等时仍保留位置差 p−q。",
+      "clause": "strict-pair-product",
+      "conclusion": "等式中的整个括号平方，括号内为有理数的 j_q−j_p+p−q。",
+      "definitions": "Fin m 中的 Ioi q 选出严格较大的 p，两个位置同移一保持 p−q。",
+      "dependencies": "Lean 用有限序区间 Ioi 与有理数加减法表达严格配对的移位差。",
+      "hypotheses": "q<p 只约束位置，链值 j_q=j_p 仍是原求和式允许的情形。",
+      "nonvacuity": "m≥2 时首二位置构成一对，m=1 时的空积也有定义。",
+      "quantifiers": "平方因子对所有满足 1≤q<p≤m 的位置对取乘积，每对计一次。",
+      "scope_and_credit": "平方和严格位置次序均逐项来自 OEIS 第 382 行的成对乘积。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j_t=n 时幂底为 t 且非零，j_t=0 且 t=m 时分母阶乘为 0!=1。",
+      "clause": "position-fraction",
+      "conclusion": "分子为下降阶乘，分母为 (n−j_t+t)^{m+1} 与 (j_t+m−t)! 的乘积。",
+      "definitions": "Lean 的 t.val+1 为原文 t，分母完整包含 m+1 次幂与一个阶乘。",
+      "dependencies": "使用自然数索引与阶乘、有理数乘法与除法，分母非零由指标范围给出。",
+      "hypotheses": "j_t≤n 且 t≤m，所以两个自然数减法无截断，幂底至少为一，阶乘下标非负。",
+      "nonvacuity": "全零链的每个位置分母均为正，同样的界对其余允许的链逐项成立。",
+      "quantifiers": "对每个允许的链和每个 1≤t≤m 计算一个有理数分式再相乘。",
+      "scope_and_credit": "分式的分子、指数、阶乘下标及括号全部对应 Kurkov 的 OEIS 公式。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18b797185a5d68a14e60ed52e1bd055d73e15b39ce2d5a5bd43eb80014100062",
+  "repository": "lean4human/L4H-20261210-150706-6E1A-kurkov-a132393-nested-stirling-identity",
+  "reviewer_operation": "site-review-csut5QSOv9-PFG_Y1lDepU-kmV0lsbFbc483TgWTpYA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "八项覆盖了 OEIS A132393 第 382 行唯一独立猜想的完整有理数等式，包括参数与边界、斯特林数和下降阶乘、外因子、全部弱递减链、符号、严格配对及逐位置分式。已核对原定义第 131、228 行，冻结稿第 5–15、23 行与冻结目标第 6–32 行。已保存的 prior-solution 引文对应固定上游完整证明，经等式对称性覆盖全称目标。",
+  "source_digest": "0a45f3da9c2e93076681d13a16ec966c2d7bf9211645b90a9cc704c2cdab99f5",
+  "target_id": "proposition"
+}
